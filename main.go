@@ -44,7 +44,7 @@ func newModel(args *arguments) model {
 	
 	
 	if !argsData.StartFocus {
-		timer.New(*argsData.RelaxTime)
+		m.timer.Timeout = *argsData.RelaxTime
 	}
 
 	return m
