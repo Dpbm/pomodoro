@@ -2,6 +2,12 @@
 
 A simple pomodoro terminal application built using Golang and BubbleTea.
 
+
+
+https://github.com/user-attachments/assets/9a3a47ce-22b5-4e55-98a9-838280198937
+
+
+
 ## Compile
 
 To compile and start using the application run:
