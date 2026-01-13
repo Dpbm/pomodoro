@@ -3,7 +3,6 @@ import (
 	"log"
 	"time" 
 	"flag"
-
    "github.com/gen2brain/beeep"
     "github.com/charmbracelet/bubbles/timer"
     tea "github.com/charmbracelet/bubbletea"
@@ -55,7 +54,7 @@ func (m model) alert(text string){
 }
 
 
-func (m *model) switchTimer() tea.Cmd {
+func (m *model) switchTimer()  {
 	m.isFocusTime = !m.isFocusTime
 
 	if m.isFocusTime{
@@ -65,7 +64,6 @@ func (m *model) switchTimer() tea.Cmd {
 		m.timer.Timeout = *m.relaxTime
 		m.alert(finishedFocus)
 	}
-	return m.Init()
 }
 
 func (m model) Init() tea.Cmd {
@@ -95,8 +93,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, cmd
 
 	case timer.TimeoutMsg:
-		cmd := m.switchTimer()
-		return m, cmd
+		m.switchTimer()
 
 	case tea.KeyMsg:
 		switch msg.Type {
